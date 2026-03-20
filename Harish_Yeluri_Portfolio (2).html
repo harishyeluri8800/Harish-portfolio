@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harish Yeluri — Generative AI / ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1b2d;
+    --blue: #1a56db;
+    --blue-light: #e8f0fe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --green: #059669;
+    --green-light: #d1fae5;
+    --text: #1a202c;
+    --text-2: #4a5568;
+    --text-3: #718096;
+    --border: #e2e8f0;
+    --bg: #ffffff;
+    --bg-2: #f8fafc;
+    --bg-3: #f1f5f9;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--navy); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--text-2); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: var(--navy); color: #fff; padding: 0.5rem 1.25rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 6rem 4rem;
+    gap: 4rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 60%, #eff6ff 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(26,86,219,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--blue-light); color: var(--blue);
+    padding: 0.375rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    border: 1px solid rgba(26,86,219,0.15);
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.2)} }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--blue); font-style: normal; }
+  .hero-sub {
+    font-size: 1.125rem; color: var(--text-2); margin-bottom: 2rem;
+    line-height: 1.7; max-width: 480px;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .pill {
+    background: var(--bg-3); color: var(--text-2);
+    padding: 0.375rem 0.875rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid var(--border);
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: #fff;
+    padding: 0.875rem 2rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--blue); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,86,219,0.25); }
+  .btn-secondary {
+    background: transparent; color: var(--navy);
+    padding: 0.875rem 2rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600; text-decoration: none;
+    border: 1.5px solid var(--border); transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--navy); transform: translateY(-1px); }
+
+  .hero-right { display: flex; flex-direction: column; gap: 1rem; }
+  .stat-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 1rem;
+    animation: slideIn 0.6s ease forwards; opacity: 0;
+  }
+  .stat-card:nth-child(1){animation-delay:0.1s} .stat-card:nth-child(2){animation-delay:0.2s}
+  .stat-card:nth-child(3){animation-delay:0.3s} .stat-card:nth-child(4){animation-delay:0.4s}
+  @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+  .stat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+  .stat-icon.blue { background: var(--blue-light); }
+  .stat-icon.green { background: var(--green-light); }
+  .stat-icon.amber { background: var(--accent-light); }
+  .stat-icon.purple { background: #ede9fe; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--navy); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--text-3); margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 6rem; }
+  section:nth-child(even) { background: var(--bg-2); }
+  .section-tag {
+    display: inline-block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; font-weight: 500; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--navy); margin-bottom: 0.75rem; line-height: 1.2;
+  }
+  .section-sub { font-size: 1rem; color: var(--text-2); max-width: 560px; margin-bottom: 3rem; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { font-size: 1rem; color: var(--text-2); line-height: 1.8; margin-bottom: 1rem; }
+  .about-info { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .about-row { display: flex; gap: 1rem; align-items: center; }
+  .about-row-label { font-size: 0.8rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; min-width: 80px; }
+  .about-row-val { font-size: 0.9rem; color: var(--text); }
+  .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .about-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .about-card-title { font-weight: 600; font-size: 0.95rem; color: var(--navy); margin-bottom: 0.375rem; }
+  .about-card-text { font-size: 0.875rem; color: var(--text-2); line-height: 1.6; }
+  .opt-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--green-light); color: var(--green);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; margin-top: 1.5rem;
+    border: 1px solid rgba(5,150,105,0.2);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .skill-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    box-shadow: var(--shadow); transition: all 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+  .skill-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .skill-card-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .skill-card-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .skill-tag {
+    background: var(--bg-3); color: var(--text-2);
+    padding: 0.25rem 0.625rem; border-radius: 6px;
+    font-size: 0.75rem; font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid var(--border);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 2px; background: linear-gradient(180deg, var(--blue) 0%, var(--border) 100%);
+  }
+  .exp-item { position: relative; margin-bottom: 3rem; }
+  .exp-dot {
+    position: absolute; left: -2.375rem; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--blue); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .exp-dot.old { background: var(--border); box-shadow: 0 0 0 2px var(--border); }
+  .exp-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.75rem;
+    box-shadow: var(--shadow); transition: all 0.2s;
+  }
+  .exp-card:hover { box-shadow: var(--shadow-lg); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-role { font-family: 'DM Serif Display', serif; font-size: 1.25rem; color: var(--navy); }
+  .exp-date { font-size: 0.8rem; font-weight: 500; color: var(--blue); background: var(--blue-light); padding: 0.25rem 0.75rem; border-radius: 100px; white-space: nowrap; }
+  .exp-company { font-size: 0.9rem; font-weight: 600; color: var(--blue); margin-bottom: 0.25rem; }
+  .exp-loc { font-size: 0.8rem; color: var(--text-3); margin-bottom: 1.25rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li { font-size: 0.875rem; color: var(--text-2); line-height: 1.6; padding-left: 1rem; position: relative; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--blue); font-weight: 600; }
+  .exp-stack { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .exp-tag { background: var(--bg-3); color: var(--text-3); padding: 0.2rem 0.6rem; border-radius: 5px; font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; border: 1px solid var(--border); }
+
+  /* ── PROJECTS / ACHIEVEMENTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.75rem;
+    box-shadow: var(--shadow); transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+  }
+  .project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .project-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--border); margin-bottom: 0.5rem; }
+  .project-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 0.75rem; }
+  .project-desc { font-size: 0.875rem; color: var(--text-2); line-height: 1.7; margin-bottom: 1rem; }
+  .project-result { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--green-light); color: var(--green); padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+
+  /* ── EDUCATION ── */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2rem;
+    box-shadow: var(--shadow); transition: all 0.2s;
+  }
+  .edu-card:hover { box-shadow: var(--shadow-lg); }
+  .edu-badge { display: inline-block; background: var(--blue-light); color: var(--blue); padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+  .edu-degree { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--navy); margin-bottom: 0.25rem; line-height: 1.3; }
+  .edu-field { font-size: 0.9rem; font-weight: 600; color: var(--blue); margin-bottom: 0.25rem; }
+  .edu-uni { font-size: 0.875rem; color: var(--text-2); margin-bottom: 0.5rem; }
+  .edu-date { font-size: 0.8rem; color: var(--text-3); font-family: 'JetBrains Mono', monospace; }
+  .edu-courses { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .edu-courses-title { font-size: 0.75rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .edu-course-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .edu-course-tag { background: var(--bg-3); color: var(--text-2); padding: 0.2rem 0.6rem; border-radius: 5px; font-size: 0.72rem; border: 1px solid var(--border); }
+
+  /* ── CONTACT ── */
+  .contact-wrapper {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.5rem 0; }
+  .contact-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem 1rem;
+    box-shadow: var(--shadow); transition: all 0.2s; text-decoration: none;
+  }
+  .contact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+  .contact-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .contact-label { font-size: 0.75rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+  .contact-val { font-size: 0.85rem; color: var(--navy); font-weight: 500; }
+  .avail-box {
+    background: var(--green-light); border: 1px solid rgba(5,150,105,0.2);
+    border-radius: var(--radius); padding: 1.25rem 2rem;
+    color: var(--green); font-weight: 600; font-size: 0.95rem;
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer span { color: white; font-weight: 600; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:900px){
+    nav .nav-links { display: none; }
+    .hero, section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding-top: 80px; }
+    .hero-right { display: none; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; }
+    .contact-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Harish Yeluri</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:Harishyeluri8800@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge"><span></span> Open to AI/ML Roles — USA</div>
+    <h1>Generative AI &<br><em>ML Engineer</em><br>Building the Future</h1>
+    <p class="hero-sub">3+ years designing production-grade LLM systems, RAG pipelines, and Agentic AI workflows that enterprises actually trust and use.</p>
+    <div class="hero-pills">
+      <span class="pill">GPT-4</span><span class="pill">Claude</span><span class="pill">LangChain</span>
+      <span class="pill">AWS Bedrock</span><span class="pill">RAG</span><span class="pill">Agentic AI</span>
+      <span class="pill">LLMOps</span><span class="pill">Kubernetes</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get In Touch →</a>
+      <a href="#experience" class="btn-secondary">View My Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon blue">🚀</div>
+      <div><div class="stat-num">3+</div><div class="stat-label">Years building production AI</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">📈</div>
+      <div><div class="stat-num">+35%</div><div class="stat-label">Q&A accuracy with hybrid RAG</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber">⚡</div>
+      <div><div class="stat-num">&lt;100ms</div><div class="stat-label">Real-time AI response latency</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple">🤖</div>
+      <div><div class="stat-num">50+</div><div class="stat-label">AI/ML skills mastered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <span class="section-tag">// about_me</span>
+    <h2 class="section-title">Who I Am</h2>
+    <p class="section-sub">A passionate AI engineer turning cutting-edge research into production systems that real businesses rely on.</p>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I'm Harish Yeluri, a Generative AI / ML Engineer based in Kansas City, USA. I specialize in building production-grade LLM applications, RAG pipelines, Agentic AI workflows, and LLMOps infrastructure that enterprises actually trust and use — not just in demos.</p>
+      <p>Currently at Synchtron.AI, I architect end-to-end AI systems using GPT-4, Claude, and AWS Bedrock. My work spans from intelligent document retrieval to autonomous multi-agent systems that reason, plan, and take action across complex workflows.</p>
+      <p>I believe the next generation of AI systems won't just be smarter models — they'll be AI platforms built on strong engineering foundations. That's what I build every day.</p>
+      <div class="about-info">
+        <div class="about-row"><span class="about-row-label">Location</span><span class="about-row-val">Kansas City, Missouri, USA</span></div>
+        <div class="about-row"><span class="about-row-label">Available</span><span class="about-row-val">Mon–Fri, 9:00 AM – 5:00 PM CT</span></div>
+        <div class="about-row"><span class="about-row-label">Email</span><span class="about-row-val">Harishyeluri8800@gmail.com</span></div>
+        <div class="about-row"><span class="about-row-label">Phone</span><span class="about-row-val">(913) 543-1677</span></div>
+      </div>
+      <div class="opt-badge">✅ STEM OPT Authorized — 36 months | H-1B eligible</div>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="about-card-title">🎯 What I Specialize In</div>
+        <div class="about-card-text">RAG pipelines · Agentic AI · Multi-Agent Systems · LLMOps · Vector databases · GenAI microservices · Secure AI systems</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">🌍 Open To</div>
+        <div class="about-card-text">Full-time AI/ML Engineer roles across USA — Remote, Hybrid, or On-site. Open to relocation for the right opportunity.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">🎓 Education</div>
+        <div class="about-card-text">M.S. Computer Science — University of Central Missouri (2025)<br>B.Tech ECE — JNTU Kakinada, India (2022)</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">💡 Background</div>
+        <div class="about-card-text">Started with Electronics & Communication Engineering. Transitioned to AI/ML through curiosity and self-drive. Now building enterprise-grade Agentic AI systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <span class="section-tag">// tech_stack</span>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <p class="section-sub">A full-stack AI engineering toolkit — from LLM development to cloud deployment.</p>
+  </div>
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#dbeafe">🤖</div><div class="skill-card-name">Generative AI & LLMs</div></div>
+      <div class="skill-tags"><span class="skill-tag">GPT-4</span><span class="skill-tag">Claude</span><span class="skill-tag">AWS Bedrock</span><span class="skill-tag">OpenAI APIs</span><span class="skill-tag">LangChain</span><span class="skill-tag">LlamaIndex</span><span class="skill-tag">Prompt Engineering</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#d1fae5">🕹️</div><div class="skill-card-name">AI Agents</div></div>
+      <div class="skill-tags"><span class="skill-tag">Agentic AI</span><span class="skill-tag">Multi-Agent Systems</span><span class="skill-tag">LangGraph</span><span class="skill-tag">Tool Calling</span><span class="skill-tag">Memory Stores</span><span class="skill-tag">Autonomous Agents</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#fef3c7">📚</div><div class="skill-card-name">RAG & Vector Search</div></div>
+      <div class="skill-tags"><span class="skill-tag">RAG</span><span class="skill-tag">FAISS</span><span class="skill-tag">Weaviate</span><span class="skill-tag">pgvector</span><span class="skill-tag">Hybrid Search</span><span class="skill-tag">Embedding Re-ranking</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#ede9fe">📊</div><div class="skill-card-name">LLMOps & Observability</div></div>
+      <div class="skill-tags"><span class="skill-tag">PromptLayer</span><span class="skill-tag">TruLens</span><span class="skill-tag">Guardrails.ai</span><span class="skill-tag">Weights & Biases</span><span class="skill-tag">Hallucination Detection</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#fee2e2">🧠</div><div class="skill-card-name">ML & Deep Learning</div></div>
+      <div class="skill-tags"><span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Hugging Face</span><span class="skill-tag">LoRA</span><span class="skill-tag">BERT</span><span class="skill-tag">scikit-learn</span><span class="skill-tag">GANs</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#dbeafe">☁️</div><div class="skill-card-name">Cloud & Infrastructure</div></div>
+      <div class="skill-tags"><span class="skill-tag">AWS Bedrock</span><span class="skill-tag">S3</span><span class="skill-tag">SageMaker</span><span class="skill-tag">Azure ML</span><span class="skill-tag">GCP Vertex AI</span><span class="skill-tag">Databricks</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#d1fae5">⚙️</div><div class="skill-card-name">MLOps & DevOps</div></div>
+      <div class="skill-tags"><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">MLflow</span><span class="skill-tag">Helm</span><span class="skill-tag">ArgoCD</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">CI/CD</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#fef3c7">🔒</div><div class="skill-card-name">Security & Governance</div></div>
+      <div class="skill-tags"><span class="skill-tag">RBAC</span><span class="skill-tag">PII Detection</span><span class="skill-tag">Secure Prompts</span><span class="skill-tag">AI Governance</span><span class="skill-tag">Responsible AI</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-header"><div class="skill-card-icon" style="background:#ede9fe">🗄️</div><div class="skill-card-name">APIs, Data & Databases</div></div>
+      <div class="skill-tags"><span class="skill-tag">FastAPI</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Redis</span><span class="skill-tag">PySpark</span><span class="skill-tag">Kafka</span><span class="skill-tag">DynamoDB</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in">
+    <span class="section-tag">// work_experience</span>
+    <h2 class="section-title">Work Experience</h2>
+    <p class="section-sub">3+ years building production AI systems across enterprise environments in the USA and India.</p>
+  </div>
+  <div class="exp-timeline fade-in">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">Generative AI / ML Engineer</div>
+          <span class="exp-date">Nov 2024 – Present</span>
+        </div>
+        <div class="exp-company">Synchtron.AI</div>
+        <div class="exp-loc">Kansas City, USA · Full-time</div>
+        <ul class="exp-bullets">
+          <li>Designed and deployed production Agentic AI systems using LLM-powered autonomous agents with multi-step reasoning, planning, and tool invocation</li>
+          <li>Built Multi-Agent Systems with coordinated agents for parallel task execution and inter-agent communication</li>
+          <li>Built end-to-end RAG pipelines (LangChain + FAISS + Weaviate + Azure Cognitive Search) — boosting enterprise Q&A accuracy by 35%</li>
+          <li>Implemented hybrid semantic + keyword search with embedding re-rankers and LlamaIndex for chunk-based retrieval</li>
+          <li>Reduced LLM inference cost via Redis caching, token monitoring, and prompt optimization</li>
+          <li>Designed AI observability dashboards — latency, token usage, hallucination rates (PromptLayer + TruLens)</li>
+          <li>Implemented PII detection, data masking, and RBAC for enterprise compliance</li>
+          <li>Developed FastAPI microservices with WebSocket + SSE streaming for real-time LLM inference</li>
+          <li>Fine-tuned transformer models using LoRA and Hugging Face for domain-specific accuracy</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="exp-tag">Python</span><span class="exp-tag">FastAPI</span><span class="exp-tag">GPT-4</span><span class="exp-tag">Claude</span><span class="exp-tag">AWS Bedrock</span><span class="exp-tag">LangChain</span><span class="exp-tag">LangGraph</span><span class="exp-tag">FAISS</span><span class="exp-tag">Weaviate</span><span class="exp-tag">Redis</span><span class="exp-tag">Guardrails.ai</span><span class="exp-tag">TruLens</span><span class="exp-tag">LoRA</span><span class="exp-tag">Kubernetes</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot old"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">GenAI / ML Engineer</div>
+          <span class="exp-date">Apr 2023 – Jan 2024</span>
+        </div>
+        <div class="exp-company">Techbion Software Systems Pvt Ltd</div>
+        <div class="exp-loc">India · Full-time</div>
+        <ul class="exp-bullets">
+          <li>Integrated Hugging Face Transformers and OpenAI APIs for demand forecasting and supply chain risk analysis</li>
+          <li>Developed prompt engineering strategies across Q&A, classification, and summarization formats</li>
+          <li>Built RESTful microservices in Flask/Django integrating GenAI modules for supply chain automation</li>
+          <li>Designed scalable PySpark feature engineering pipelines for structured and semi-structured datasets</li>
+          <li>Developed CI/CD pipelines with GitHub Actions for automated container builds and Kubernetes deployments</li>
+          <li>Contributed to MLOps automation using MLflow, Docker, and Kubernetes</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="exp-tag">Python</span><span class="exp-tag">Flask</span><span class="exp-tag">Django</span><span class="exp-tag">Hugging Face</span><span class="exp-tag">BERT</span><span class="exp-tag">MLflow</span><span class="exp-tag">Kafka</span><span class="exp-tag">PySpark</span><span class="exp-tag">AWS</span><span class="exp-tag">Azure ML</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot old"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-role">AI / ML Engineer</div>
+          <span class="exp-date">Nov 2021 – Mar 2023</span>
+        </div>
+        <div class="exp-company">I Prism Technologies Pvt Ltd</div>
+        <div class="exp-loc">India · Full-time</div>
+        <ul class="exp-bullets">
+          <li>Implemented AI chatbot workflows for support escalation and ticket classification with CRM integration</li>
+          <li>Built ML models for forecasting and risk analysis using Kubeflow and Vertex AI</li>
+          <li>Developed classification and regression models improving forecasting accuracy across operational datasets</li>
+          <li>Supported migration of on-prem ML pipelines to Azure ML for improved scalability</li>
+          <li>Implemented CI/CD workflows via GitHub Actions and Azure DevOps for automated model deployment</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="exp-tag">Python</span><span class="exp-tag">PyTorch</span><span class="exp-tag">TensorFlow</span><span class="exp-tag">Kubeflow</span><span class="exp-tag">Vertex AI</span><span class="exp-tag">Azure ML</span><span class="exp-tag">Docker</span><span class="exp-tag">PostgreSQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / ACHIEVEMENTS -->
+<section id="projects">
+  <div class="fade-in">
+    <span class="section-tag">// key_achievements</span>
+    <h2 class="section-title">Projects & Achievements</h2>
+    <p class="section-sub">Real results from production AI systems — not just demos.</p>
+  </div>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Hybrid RAG Pipeline — Enterprise Q&A</div>
+      <div class="project-desc">Built end-to-end RAG pipeline combining dense vector search (FAISS + Weaviate) with BM25 keyword search and embedding re-ranking. Integrated LlamaIndex for intelligent document chunking and LangChain for orchestration.</div>
+      <div class="project-result">✅ +35% Q&A accuracy in production</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Agentic AI Automation Platform</div>
+      <div class="project-desc">Designed Multi-Agent Systems using LangGraph where autonomous agents collaborate — one retrieves, one reasons, one validates. Supports parallel task execution, tool calling, and adaptive decision-making.</div>
+      <div class="project-result">✅ Automated multi-step enterprise workflows</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">LLM Cost Optimization System</div>
+      <div class="project-desc">Implemented Redis-based distributed caching for high-frequency AI requests combined with token monitoring dashboards and prompt optimization strategies to reduce inference costs at scale.</div>
+      <div class="project-result">✅ Significant inference cost reduction</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-title">Real-Time AI Inference Service</div>
+      <div class="project-desc">Built FastAPI microservices with WebSocket and SSE streaming for real-time LLM inference. Integrated multiple LLM providers (GPT-4, Claude) with fallback strategies for production uptime.</div>
+      <div class="project-result">✅ Sub-100ms real-time response latency</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-title">LLMOps & Hallucination Detection</div>
+      <div class="project-desc">Built complete LLMOps stack with PromptLayer for prompt versioning, TruLens for groundedness evaluation, and Guardrails.ai for output safety — with real-time dashboards tracking hallucination rates.</div>
+      <div class="project-result">✅ Measurable hallucination rate reduction</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-title">Enterprise Compliance AI Pipeline</div>
+      <div class="project-desc">Implemented PII detection and data masking pipelines using RBAC and ForgeRock for identity-aware LLM usage. Ensures enterprise compliance in AI-driven systems handling sensitive data.</div>
+      <div class="project-result">✅ Full enterprise compliance achieved</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-in">
+    <span class="section-tag">// education</span>
+    <h2 class="section-title">Education</h2>
+    <p class="section-sub">Strong academic foundation combining US Computer Science education with engineering fundamentals.</p>
+  </div>
+  <div class="edu-grid fade-in">
+    <div class="edu-card">
+      <span class="edu-badge">Master's Degree</span>
+      <div class="edu-degree">Master of Science (M.S.)</div>
+      <div class="edu-field">Computer Science</div>
+      <div class="edu-uni">University of Central Missouri (UCM) · Warrensburg, Missouri, USA</div>
+      <div class="edu-date">January 2024 – December 2025</div>
+      <div class="edu-courses">
+        <div class="edu-courses-title">Key Coursework</div>
+        <div class="edu-course-tags">
+          <span class="edu-course-tag">Machine Learning</span><span class="edu-course-tag">Deep Learning</span><span class="edu-course-tag">AI</span><span class="edu-course-tag">NLP</span><span class="edu-course-tag">Computer Vision</span><span class="edu-course-tag">Cloud Computing</span><span class="edu-course-tag">Distributed Systems</span><span class="edu-course-tag">Big Data</span>
+        </div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <span class="edu-badge" style="background:#fef3c7;color:#92400e">Bachelor's Degree</span>
+      <div class="edu-degree">Bachelor of Technology (B.Tech)</div>
+      <div class="edu-field">Electronics & Communication Engineering</div>
+      <div class="edu-uni">Jawaharlal Nehru Technological University (JNTU) Kakinada · India</div>
+      <div class="edu-date">2018 – 2022</div>
+      <div class="edu-courses">
+        <div class="edu-courses-title">Key Coursework</div>
+        <div class="edu-course-tags">
+          <span class="edu-course-tag">Digital Electronics</span><span class="edu-course-tag">Signal Processing</span><span class="edu-course-tag">Microprocessors</span><span class="edu-course-tag">C Programming</span><span class="edu-course-tag">MATLAB</span><span class="edu-course-tag">Mathematics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg-2)">
+  <div class="contact-wrapper fade-in">
+    <span class="section-tag">// contact_me</span>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-sub" style="margin:0 auto 0">I am open to AI/ML Engineer roles across the USA — remote, hybrid, or on-site. Reach out and I will respond within 24 hours.</p>
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:Harishyeluri8800@gmail.com">
+        <div class="contact-icon">📧</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">Harishyeluri8800@gmail.com</div>
+      </a>
+      <a class="contact-card" href="tel:9135431677">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">(913) 543-1677</div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/harish-yeluri/" target="_blank">
+        <div class="contact-icon">💼</div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">linkedin.com/in/harish-yeluri</div>
+      </a>
+    </div>
+    <div class="avail-box">
+      🟢 Available Monday – Friday · 9:00 AM – 5:00 PM Central Time (CT) · Kansas City, USA<br>
+      <span style="font-size:0.85rem;font-weight:400;margin-top:0.25rem;display:block">STEM OPT Authorized (36 months) · H-1B eligible · Open to sponsorship</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by <span>Harish Yeluri</span> · Generative AI / ML Engineer · Kansas City, USA · <span>harishyeluri8800@gmail.com</span></p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
